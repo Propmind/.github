@@ -9,6 +9,7 @@ Loaded for every review.
 - Changes outside the PR/task scope?
 - If Linear issue linked: do changes satisfy the acceptance criteria?
 - If author contested any prior findings: verify against actual code before emitting or discarding.
+- Creates or changes anything that calls a person's attention (bell notice, Alertas tab item, counter/badge, console alert, Slack message to the team)? Check it against the hard rule in propmind-product-spec `docs/00-principles/notificacoes-e-alertas.md` and flag as WARNING any gap: no owner (goes to everyone or to a person hardcoded instead of an owner or a configured area); repeats the same subject the same day (only urgent may); one notice per item where a grouped one would do; a link that opens a list filtered with no visible filter or "see all"; a counter counted by a different rule than the list it opens; piles up instead of updating in place / no exit; sound or off-shift delivery for something not urgent. A new notice kind must add its row to `api/src/domain/notice_catalog.py` (propmind-core) and to the product-spec table in the same PR, and the PR description must state its volume per person per day measured on real data — missing any of these is a WARNING.
 
 ## Reviewer rules
 
